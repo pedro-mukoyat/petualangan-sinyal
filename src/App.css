@@ -1,0 +1,99 @@
+.game-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 15px 30px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ZONA A: Header */
+.header-panel {
+  width: 100%;
+  height: 60px; /* Ukuran baru tersinkronisasi presisi */
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.header-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* PEMBAGIAN TENGAH (Toolbox & Workspace) */
+.main-content {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  overflow: hidden;
+}
+
+/* ZONA B: Toolbox */
+.toolbox-panel {
+  width: 250px; /* Lebar tetap */
+  position: relative;
+  /* Hapus properti flex agar gambar tidak dipaksa merentang secara vertikal */
+}
+
+.toolbox-bg {
+  width: 100%;
+  height: auto; /* Biarkan tinggi menyesuaikan otomatis proporsi gambar */
+  object-fit: contain; /* Pastikan gambar tidak gepeng */
+  object-position: top; /* Kunci posisi gambar agar selalu menempel di atas */
+}
+
+/* ZONA C: Workspace (Area Kanvas) */
+.workspace-area {
+  flex: 1;
+  position: relative;
+}
+
+/* ZONA D: Konsol */
+.console-panel {
+  width: 100%;
+  height: 130px;
+  margin-top: 15px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.console-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Teks Log Berjalan di dalam Konsol */
+.console-text-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.log-text {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  font-size: 18px;
+  margin: 2px 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.log-text.info {
+  color: #a3e635;
+}
+.log-text.error {
+  color: #f87171;
+}
+.log-text.warning {
+  color: #facc15;
+}
